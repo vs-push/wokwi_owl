@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "author": "IoT Owl assignment",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-mega",
+      "id": "mega",
+      "top": 260,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "eyeL",
+      "top": -20,
+      "left": 170,
+      "attrs": {
+        "common": "cathode"
+      }
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "eyeR",
+      "top": -20,
+      "left": 250,
+      "attrs": {
+        "common": "cathode"
+      }
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "chest",
+      "top": 90,
+      "left": 210,
+      "attrs": {
+        "common": "cathode"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "wingL",
+      "top": 40,
+      "left": -200,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "wingR",
+      "top": 40,
+      "left": 400,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnCrowded",
+      "top": 520,
+      "left": 20,
+      "attrs": {
+        "color": "red",
+        "label": "Crowded"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnSpace",
+      "top": 520,
+      "left": 120,
+      "attrs": {
+        "color": "green",
+        "label": "Space"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnFriend",
+      "top": 520,
+      "left": 220,
+      "attrs": {
+        "color": "blue",
+        "label": "Friend"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnClaw",
+      "top": 520,
+      "left": 320,
+      "attrs": {
+        "color": "yellow",
+        "label": "Claw"
+      }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir",
+      "top": 500,
+      "left": 460,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": 300,
+      "left": 480,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot",
+      "top": 380,
+      "left": -170,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    ["mega:2", "eyeL:R", "red", []],
+    ["mega:3", "eyeL:G", "green", []],
+    ["mega:4", "eyeL:B", "blue", []],
+    ["eyeL:COM", "mega:GND.1", "black", []],
+    ["mega:5", "eyeR:R", "red", []],
+    ["mega:6", "eyeR:G", "green", []],
+    ["mega:7", "eyeR:B", "blue", []],
+    ["eyeR:COM", "mega:GND.1", "black", []],
+    ["mega:8", "chest:R", "red", []],
+    ["mega:9", "chest:G", "green", []],
+    ["mega:10", "chest:B", "blue", []],
+    ["chest:COM", "mega:GND.1", "black", []],
+    ["mega:22", "wingL:PWM", "orange", []],
+    ["wingL:V+", "mega:5V", "red", []],
+    ["wingL:GND", "mega:GND.2", "black", []],
+    ["mega:23", "wingR:PWM", "orange", []],
+    ["wingR:V+", "mega:5V", "red", []],
+    ["wingR:GND", "mega:GND.2", "black", []],
+    ["mega:30", "btnCrowded:1.l", "violet", []],
+    ["btnCrowded:2.l", "mega:GND.4", "black", []],
+    ["mega:31", "btnSpace:1.l", "violet", []],
+    ["btnSpace:2.l", "mega:GND.4", "black", []],
+    ["mega:32", "btnFriend:1.l", "violet", []],
+    ["btnFriend:2.l", "mega:GND.4", "black", []],
+    ["mega:33", "btnClaw:1.l", "violet", []],
+    ["btnClaw:2.l", "mega:GND.4", "black", []],
+    ["mega:40", "pir:OUT", "gold", []],
+    ["pir:VCC", "mega:5V", "red", []],
+    ["pir:GND", "mega:GND.3", "black", []],
+    ["mega:A0", "ldr:AO", "cyan", []],
+    ["ldr:VCC", "mega:5V", "red", []],
+    ["ldr:GND", "mega:GND.3", "black", []],
+    ["mega:A1", "pot:SIG", "magenta", []],
+    ["pot:VCC", "mega:5V", "red", []],
+    ["pot:GND", "mega:GND.3", "black", []]
+  ],
+  "dependencies": {}
+}
